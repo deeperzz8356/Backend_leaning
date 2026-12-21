@@ -1,5 +1,39 @@
 # import numpy as np # we have shortcut method so we will np always
-from numpy import arange, array, full, linspace, logspace, ones, zeros
+from math import pow
+
+
+def arange(start, stop, step=1):
+    values = []
+    current = start
+    while (step > 0 and current < stop) or (step < 0 and current > stop):
+        values.append(current)
+        current += step
+    return values
+
+
+def linspace(start, stop, count):
+    if count <= 0:
+        return []
+    if count == 1:
+        return [float(start)]
+    step = (stop - start) / (count - 1)
+    return [start + index * step for index in range(count)]
+
+
+def logspace(start, stop, count):
+    return [pow(10, value) for value in linspace(start, stop, count)]
+
+
+def zeros(count):
+    return [0.0] * count
+
+
+def ones(count):
+    return [1.0] * count
+
+
+def full(count, value):
+    return [value] * count
  #now we wont to write anythin just coll any numpy function
 
 # val= array([1,2.5,'a',45]) # in numpy we can make homogenous  array or multiple datatype but i will onver aray into strings
