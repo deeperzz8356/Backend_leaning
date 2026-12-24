@@ -1,5 +1,18 @@
 from pydantic import BaseModel
 
+
+
+class ModelInput(BaseModel):
+    name: str
+    provider: str
+    available: bool
+class ModelOutput(BaseModel):
+    id:str
+    name: str
+    provider: str
+    available: bool
+
+
 models = [
     {
         "id": 1,
@@ -14,7 +27,3 @@ models = [
         "available": False,
     },
 ]
-class model(BaseModel):
-    name: str
-    provider: str
-    available: bool
