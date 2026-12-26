@@ -40,7 +40,7 @@ def add_model(model: ModelInput):
     return new_model
 
 
-@router.put("/models/{model_id}",response_output=ModelOutput)
+@router.put("/models/{model_id}",response_model=ModelOutput)
 def update_model(model_id: int, updated_model: ModelInput):
     for index, item in enumerate(models):
         if item["id"] == model_id:
