@@ -7,7 +7,7 @@ class ModelInput(BaseModel):
     provider: str
     available: bool
 class ModelOutput(BaseModel):
-    id:str
+    id:int
     name: str
     provider: str
     available: bool
