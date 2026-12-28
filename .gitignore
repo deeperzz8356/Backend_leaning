@@ -2,3 +2,4 @@ __pycache__/
 *.py[cod]
 *.pyo
 fast_api/myvenv/
+backend-engineering-lab/lab.db

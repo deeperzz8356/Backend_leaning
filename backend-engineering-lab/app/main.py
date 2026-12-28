@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from app.routes.model import router as models_router
+from app.routes.users import router as users_router
+from app.database import initialize_database
 
 app = FastAPI(
     title="Backend Engineering Lab",
@@ -7,6 +9,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
+initialize_database()
 
 @app.get("/health")
 def health_check():
@@ -14,3 +17,4 @@ def health_check():
 
 
 app.include_router(models_router)
+app.include_router(users_router)
