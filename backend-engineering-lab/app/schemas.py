@@ -21,6 +21,10 @@ class ModelOutput(BaseModel):
     provider: str
     available: bool
 
+class UserLogin(BaseModel):
+    username: str
+    password:str
+
 
 models = [
     {

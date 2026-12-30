@@ -26,6 +26,17 @@ def initialize_database():
                 )"""
             
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS sessions(
+                session_id  TEXT PRIMARY KEY,
+                user_id INTEGER  NOT NULL,
+                expries_at INTEGER NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+                
+            )
+            """
+        )
         # cursor.executemany("""
         #     INSERT INTO models (id, name, provider, available)
         #     VALUES (:id, :name, :provider, :available)
